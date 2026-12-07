@@ -1,1 +1,45 @@
-# -ai---
+# 음성 기반 파킨슨병 분류 모델의 기관 간 일반화 평가
+
+의료 AI 신뢰성 스터디 미니 프로젝트 (노은찬, 인하대학교)
+
+**질문.** 음성 기반 파킨슨병 분류 모델을 학습하지 않은 기관에 적용하면, 같은 사람의 반복 녹음에 대한 판정은 얼마나 불안정해지는가? 그리고 AUROC는 이 불안정을 드러내는가?
+
+- 주 신뢰성 지표: 일반화 (외부 기관 평가)
+- 주 지표: 같은 사람의 녹음 쌍 판정 불일치율, 사람 안 예측 로짓 변동
+- 보조 지표: 녹음 단위 / 피험자 단위 AUROC, 민감도, 특이도
+- 모델: L2 로지스틱 회귀, 랜덤 포레스트, RBF-SVM (13개 공통 특징: jitter 5, shimmer 6, NHR, HNR)
+
+## 데이터
+
+| 역할 | 데이터 | 형태 | 라이선스 |
+|---|---|---|---|
+| 학습·내부 평가 | A. Istanbul 2019 (UCI #470) | 특징 행렬, 252명 × /a/ 3회 | CC BY 4.0 |
+| 외부 1 | B. Oxford (UCI #174) | 특징 행렬, 32명 × 약 6회 | CC BY 4.0 |
+| 외부 2 | C. Italian Parkinson's Voice and Speech (IEEE DataPort) | 원음성, Praat로 특징 직접 추출 | CC BY 4.0 |
+
+원본 데이터는 저장소에 올리지 않는다. 아래 스크립트로 받고 체크섬을 확인한다.
+C의 원본 페이지는 IEEE 무료 로그인이 필요해서 Hugging Face 공개 미러를 쓴다 (`scripts/download_data.py` 설명 참고).
+
+## 실행
+
+```bash
+pip install -r requirements.txt     # .rar 해제에 bsdtar(libarchive-tools)·unrar·7z 중 하나 필요
+python scripts/download_data.py     # data/raw/ 에 A, B, C 다운로드 + 체크섬 확인
+python scripts/build_tables.py      # data/interim/ 정리 표 + reports/data_check.md
+```
+
+## 진행 상황
+
+- [x] 데이터 다운로드·검증, 공통 특징 매핑 ([reports/data_check.md](reports/data_check.md))
+- [ ] C: Praat로 13개 특징 추출
+- [ ] ① 내부 교차검증, ② A→B, ③ A→C, ④ 표준화 비교
+- [ ] 지표 계산, 피험자 단위 부트스트랩 신뢰구간
+- [ ] 그림·중간 발표
+
+## 구조
+
+```
+scripts/   다운로드, 정리, (이후) 특징 추출·실험 코드
+reports/   스크립트가 만드는 확인 결과와 그림
+data/      로컬 전용 (gitignore)
+```

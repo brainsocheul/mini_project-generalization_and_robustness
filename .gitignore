@@ -1,0 +1,12 @@
+# Raw and derived data stay out of the public repo: re-create with scripts/
+data/raw/
+data/interim/
+*.wav
+*.zip
+*.rar
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
