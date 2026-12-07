@@ -8,7 +8,7 @@ C. Italian PVS    - IEEE DataPort open access (CC BY 4.0), raw audio.
                     The zip's SHA-256 matches the mirror's LFS object id; it has not been
                     compared byte-for-byte with the IEEE DataPort original.
 
-Raw data is never committed (see .gitignore). Run:  python scripts/download_data.py
+Raw data is never committed (see .gitignore). Run:  python scripts/00_download_data.py
 """
 from __future__ import annotations
 

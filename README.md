@@ -24,13 +24,15 @@ C의 원본 페이지는 IEEE 무료 로그인이 필요해서 Hugging Face 공�
 
 ```bash
 pip install -r requirements.txt     # .rar 해제에 bsdtar(libarchive-tools)·unrar·7z 중 하나 필요
-python scripts/download_data.py     # data/raw/ 에 A, B, C 다운로드 + 체크섬 확인
-python scripts/build_tables.py      # data/interim/ 정리 표 + reports/data_check.md
+python scripts/00_download_data.py  # data/raw/ 에 A, B, C 다운로드 + 체크섬 확인
+python scripts/01_build_tables.py   # data/interim/ 정리 표 + results/data_check.md
 ```
+
+스크립트는 번호 순서대로 실행한다. 각 스크립트는 앞 단계 출력만 읽는다.
 
 ## 진행 상황
 
-- [x] 데이터 다운로드·검증, 공통 특징 매핑 ([reports/data_check.md](reports/data_check.md))
+- [x] 데이터 다운로드·검증, 공통 특징 매핑 ([results/data_check.md](results/data_check.md), [docs/decisions.md](docs/decisions.md))
 - [ ] C: Praat로 13개 특징 추출
 - [ ] ① 내부 교차검증, ② A→B, ③ A→C, ④ 표준화 비교
 - [ ] 지표 계산, 피험자 단위 부트스트랩 신뢰구간
@@ -39,7 +41,20 @@ python scripts/build_tables.py      # data/interim/ 정리 표 + reports/data_ch
 ## 구조
 
 ```
-scripts/   다운로드, 정리, (이후) 특징 추출·실험 코드
-reports/   스크립트가 만드는 확인 결과와 그림
-data/      로컬 전용 (gitignore)
+scripts/            실행 단계 (번호 순서)
+  00_download_data.py       다운로드 + 체크섬
+  01_build_tables.py        A·B 정리 표, C 녹음 목록, 데이터 확인 보고서
+  02_extract_features_c.py  (예정) C에서 Praat로 13개 특징 추출
+  03_internal_cv.py         (예정) ① A 내부 교차검증
+  04_external_eval.py       (예정) ② A→B, ③ A→C, ④ 표준화 비교
+  05_figures.py             (예정) 결과 표·그림
+src/pdvoice/        여러 스크립트가 같이 쓰는 코드 (데이터 로드, 모델, 지표, 부트스트랩)
+tests/              지표 계산 검증 (불일치율, 녹음 쌍 생성 등)
+notebooks/          탐색용. 최종 결과는 scripts/로 다시 만든다
+results/            스크립트가 만드는 산출물 (커밋함)
+  data_check.md
+  tables/           지표·신뢰구간 csv
+  figures/          발표용 그림
+docs/               사람이 쓰는 기록 (결정 기록 등)
+data/               로컬 전용, 커밋 안 함 (raw/ interim/ processed/)
 ```

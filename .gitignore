@@ -1,6 +1,5 @@
 # Raw and derived data stay out of the public repo: re-create with scripts/
-data/raw/
-data/interim/
+data/
 *.wav
 *.zip
 *.rar
