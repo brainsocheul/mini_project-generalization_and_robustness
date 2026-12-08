@@ -139,3 +139,4 @@ AUROC가 유지돼도 판정 기준은 옮겨 가지 않을 수 있다. 불일�
 - 결과를 본 뒤 원인 진단(`scripts/06_posthoc_checks.py`)을 추가했다. 모델, 특징, 설정은 바꾸지 않았다.
 - 다음 방향은 **미정**.
 - 추가 (노은찬 요청, 사후 탐색): B 안에서 9개 대 11개 특징 비교. 반복 없이 5겹 1회 (`scripts/07_b_within_site.py`).
+- 추가 (Claude 제안, 노은찬 승인, 사후 탐색): D에서 jitter_abs를 뺀 8개 특징을 B에 1회 적용 (`scripts/08_drop_jitter_abs.py`). 부분 회복에 그쳤다.
