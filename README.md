@@ -68,6 +68,7 @@ scripts/            실행 단계 (번호 순서)
   04_external_eval.py       ② D→B, ③ D→C, ④ 표준화 비교, A 비교 분석
   05_figures.py             (예정) 결과 표·그림
   06_posthoc_checks.py      결과를 본 뒤의 원인 진단 (탐색)
+  07_b_within_site.py       B 안에서 NHR·HNR 유무 비교 (탐색)
 src/pdvoice/        여러 스크립트가 같이 쓰는 코드 (데이터 로드, 모델, 지표, 부트스트랩)
 tests/              지표 계산 검증 (불일치율, 녹음 쌍 생성 등)
 notebooks/          탐색용. 최종 결과는 scripts/로 다시 만든다

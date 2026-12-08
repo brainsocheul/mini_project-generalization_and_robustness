@@ -1,0 +1,10 @@
+model,n_features,params,times
+LR,9,"{""C"": 0.01}",5
+LR,11,"{""C"": 0.01}",5
+SVM,9,"{""C"": 0.1, ""gamma"": 0.01}",3
+SVM,9,"{""C"": 10, ""gamma"": 1}",1
+SVM,9,"{""C"": 0.1, ""gamma"": 0.1}",1
+SVM,11,"{""C"": 0.1, ""gamma"": 0.01}",5
+RF,9,"{""min_samples_leaf"": 10}",5
+RF,11,"{""min_samples_leaf"": 10}",4
+RF,11,"{""min_samples_leaf"": 5}",1
