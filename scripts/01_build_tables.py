@@ -3,6 +3,7 @@
 Outputs
   data/interim/A_istanbul2019.csv   one row per recording, 13 shared features (common names)
   data/interim/B_oxford.csv         same
+  data/interim/D_naranjo.csv        one row per recording, 9 features (no DDP, DDA, NHR, HNR)
   data/interim/C_italian_pvs_index.csv  one row per sustained /a/ wav file (features come later)
   results/data_check.md             counts and checks used to confirm the research plan
 
@@ -39,6 +40,14 @@ FEATURES = {
 }
 FEAT = list(FEATURES)
 
+# D (UCI #489): the 9 features used in the analysis, common name -> source column.
+# D has no NHR, and its HNR is band-limited (VoiceSauce), so neither is mapped.
+FEATURES_D = {
+    "jitter_local": "Jitter_rel", "jitter_abs": "Jitter_abs", "jitter_rap": "Jitter_RAP",
+    "jitter_ppq5": "Jitter_PPQ", "shimmer_local": "Shim_loc", "shimmer_db": "Shim_dB",
+    "shimmer_apq3": "Shim_APQ3", "shimmer_apq5": "Shim_APQ5", "shimmer_apq11": "Shi_APQ11",
+}
+
 # Italian PVS file name: VA{take}{8-char code}{birth yy}{sex}{date+time}.wav
 VA_RE = re.compile(r"^VA([12])(.{8})(\d{2})([MF])(\d+)\.wav$", re.I)
 
@@ -63,6 +72,18 @@ def load_b() -> pd.DataFrame:
     df.insert(2, "recording", b["name"].str.rsplit("_", n=1).str[1].astype(int))
     df.insert(3, "label", b["status"].astype(int))
     df.insert(4, "sex_raw", np.nan)
+    return df
+
+
+def load_d() -> pd.DataFrame:
+    d = pd.read_csv(RAW / "naranjo" / "ReplicatedAcousticFeatures-ParkinsonDatabase.csv")
+    df = pd.DataFrame({k: d[v] for k, v in FEATURES_D.items()})
+    df["jitter_local"] = df["jitter_local"] / 100  # only this column is stored in percent
+    df.insert(0, "site", "D")
+    df.insert(1, "subject", "D_" + d["ID"].astype(str))
+    df.insert(2, "recording", d["Recording"].astype(int))
+    df.insert(3, "label", d["Status"].astype(int))
+    df.insert(4, "sex_raw", d["Gender"])  # coding not verified
     return df
 
 
@@ -113,14 +134,16 @@ def summarize(df: pd.DataFrame) -> pd.Series:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     REPORT.parent.mkdir(parents=True, exist_ok=True)
-    a, b, c = load_a(), load_b(), index_c()
+    a, b, c, d = load_a(), load_b(), index_c(), load_d()
+    d.to_csv(OUT / "D_naranjo.csv", index=False)
     a.to_csv(OUT / "A_istanbul2019.csv", index=False)
     b.to_csv(OUT / "B_oxford.csv", index=False)
     c.to_csv(OUT / "C_italian_pvs_index.csv", index=False)
 
     c_used = c[~c.group.str.contains("Young")]
     counts = pd.DataFrame({"A Istanbul 2019": summarize(a), "B Oxford": summarize(b),
-                           "C Italian PVS (/a/ files)": summarize(c_used)})
+                           "C Italian PVS (/a/ files)": summarize(c_used),
+                           "D Replicated (UCI 489)": summarize(d)})
 
     # C: who has a usable within-session pair, who was recorded on two dates
     sess = c_used.groupby(["subject", "session"]).agg(label=("label", "first"), n=("take", "size"))
@@ -173,6 +196,12 @@ def main() -> None:
         "definition/implementation difference or real signal is checked once C is extracted with Praat.",
         "",
         ratio.to_markdown(),
+        "",
+        "## D: medians of the 9 features",
+        "",
+        "Pooled over all recordings (not split by label).",
+        "",
+        d[list(FEATURES_D)].median().to_frame("D median").round(6).to_markdown(),
         "",
     ]
     REPORT.write_text("\n".join(lines), encoding="utf-8")

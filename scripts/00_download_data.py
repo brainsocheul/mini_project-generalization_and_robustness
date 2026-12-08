@@ -1,4 +1,4 @@
-"""Download the three public datasets into data/raw/ and verify checksums.
+"""Download the four public datasets into data/raw/ and verify checksums.
 
 A. Istanbul 2019  - UCI #470 (CC BY 4.0), feature matrix, 252 subjects x 3 /a/ recordings
 B. Oxford         - UCI #174 (CC BY 4.0), feature matrix, 32 subject IDs x ~6 recordings
@@ -7,6 +7,7 @@ C. Italian PVS    - IEEE DataPort open access (CC BY 4.0), raw audio.
                     public Hugging Face mirror (birgermoell/Italian_Parkinsons_Voice_and_Speech).
                     The zip's SHA-256 matches the mirror's LFS object id; it has not been
                     compared byte-for-byte with the IEEE DataPort original.
+D. Replicated      - UCI #489 (CC BY 4.0), feature matrix, 80 subjects x 3 /a/ recordings
 
 Raw data is never committed (see .gitignore). Run:  python scripts/00_download_data.py
 """
@@ -31,6 +32,10 @@ SOURCES = {
     "oxford": {
         "url": "https://archive.ics.uci.edu/static/public/174/parkinsons.zip",
         "sha256": "9baccfbcdac15d6d9347b37c2a352fb31d65c52e367df5a47d7543a55c75b0ab",
+    },
+    "naranjo": {
+        "url": "https://archive.ics.uci.edu/static/public/489/parkinson+dataset+with+replicated+acoustic+features.zip",
+        "sha256": "d82f569bacd50b9f49f6d59e9155a3c318c08e50b137b09423ea5eeed2c92ef5",
     },
     "italian_pvs": {
         "url": (
