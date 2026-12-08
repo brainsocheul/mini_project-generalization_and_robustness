@@ -1,0 +1,4 @@
+model,final_params
+LR,"{""C"": 1}"
+SVM,"{""C"": 10, ""gamma"": 0.01}"
+RF,"{""min_samples_leaf"": 3}"

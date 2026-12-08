@@ -1,0 +1,7 @@
+n_features,model,final_params
+9,LR,"{""C"": 100}"
+9,SVM,"{""C"": 10, ""gamma"": 0.1}"
+9,RF,"{""min_samples_leaf"": 10}"
+11,LR,"{""C"": 100}"
+11,SVM,"{""C"": 10, ""gamma"": 0.01}"
+11,RF,"{""min_samples_leaf"": 10}"

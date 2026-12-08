@@ -1,0 +1,22 @@
+model,params,mean_auroc,nested_times_picked,final
+LR,"{""C"": 0.01}",0.6445,1,False
+LR,"{""C"": 0.1}",0.7041,9,False
+LR,"{""C"": 1}",0.7244,46,True
+LR,"{""C"": 10}",0.7178,14,False
+LR,"{""C"": 100}",0.7214,30,False
+SVM,"{""C"": 0.1, ""gamma"": 0.01}",0.6328,4,False
+SVM,"{""C"": 0.1, ""gamma"": 0.1}",0.5833,0,False
+SVM,"{""C"": 0.1, ""gamma"": 1}",0.5553,0,False
+SVM,"{""C"": 1, ""gamma"": 0.01}",0.6603,7,False
+SVM,"{""C"": 1, ""gamma"": 0.1}",0.6369,2,False
+SVM,"{""C"": 1, ""gamma"": 1}",0.5764,0,False
+SVM,"{""C"": 10, ""gamma"": 0.01}",0.6936,42,True
+SVM,"{""C"": 10, ""gamma"": 0.1}",0.6217,2,False
+SVM,"{""C"": 10, ""gamma"": 1}",0.5683,3,False
+SVM,"{""C"": 100, ""gamma"": 0.01}",0.6852,37,False
+SVM,"{""C"": 100, ""gamma"": 0.1}",0.5905,2,False
+SVM,"{""C"": 100, ""gamma"": 1}",0.5698,1,False
+RF,"{""min_samples_leaf"": 10}",0.5722,22,False
+RF,"{""min_samples_leaf"": 5}",0.5891,28,False
+RF,"{""min_samples_leaf"": 3}",0.5916,20,True
+RF,"{""min_samples_leaf"": 1}",0.5870,30,False

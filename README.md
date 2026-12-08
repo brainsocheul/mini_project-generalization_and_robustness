@@ -42,6 +42,9 @@ pip install -r requirements.txt     # .rar 해제에 bsdtar(libarchive-tools)·u
 python scripts/00_download_data.py  # data/raw/ 에 A, B, C, D 다운로드 + 체크섬 확인
 python scripts/01_build_tables.py   # data/interim/ 정리 표 + results/data_check.md
 python scripts/02_extract_features_c.py  # C 특징 추출 + results/extraction_check.md
+python scripts/03_internal_cv.py    # D 내부 교차검증 (2코어 약 9분)
+python scripts/04_external_eval.py  # 외부 평가 (약 9분)
+python scripts/06_posthoc_checks.py # 사후 진단
 ```
 
 스크립트는 번호 순서대로 실행한다. 각 스크립트는 앞 단계 출력만 읽는다.
@@ -50,8 +53,8 @@ python scripts/02_extract_features_c.py  # C 특징 추출 + results/extraction_
 
 - [x] 데이터 다운로드·검증, 공통 특징 매핑 ([results/data_check.md](results/data_check.md), [docs/decisions.md](docs/decisions.md))
 - [x] C: Praat 특징 추출 ([results/extraction_check.md](results/extraction_check.md))
-- [ ] ① D 내부 교차검증, ② D→B, ③ D→C, ④ 표준화 비교, 비교 분석 A→B·C
-- [ ] 지표 계산, 피험자 단위 부트스트랩 신뢰구간
+- [x] ① D 내부 교차검증, ② D→B, ③ D→C, ④ 표준화 비교, 비교 분석 A→B·C ([docs/results_2026-12-08.md](docs/results_2026-12-08.md))
+- [x] 지표 계산, 피험자 단위 부트스트랩 신뢰구간
 - [ ] 그림·중간 발표
 
 ## 구조
@@ -61,9 +64,10 @@ scripts/            실행 단계 (번호 순서)
   00_download_data.py       다운로드 + 체크섬
   01_build_tables.py        A·B 정리 표, C 녹음 목록, 데이터 확인 보고서
   02_extract_features_c.py  C에서 Praat로 특징 추출
-  03_internal_cv.py         (예정) ① D 내부 교차검증
-  04_external_eval.py       (예정) ② D→B, ③ D→C, ④ 표준화 비교, A 비교 분석
+  03_internal_cv.py         ① D 내부 교차검증
+  04_external_eval.py       ② D→B, ③ D→C, ④ 표준화 비교, A 비교 분석
   05_figures.py             (예정) 결과 표·그림
+  06_posthoc_checks.py      결과를 본 뒤의 원인 진단 (탐색)
 src/pdvoice/        여러 스크립트가 같이 쓰는 코드 (데이터 로드, 모델, 지표, 부트스트랩)
 tests/              지표 계산 검증 (불일치율, 녹음 쌍 생성 등)
 notebooks/          탐색용. 최종 결과는 scripts/로 다시 만든다
