@@ -84,7 +84,10 @@ def load_d() -> pd.DataFrame:
     df.insert(2, "recording", d["Recording"].astype(int))
     df.insert(3, "label", d["Status"].astype(int))
     df.insert(4, "sex_raw", d["Gender"])  # coding not verified
-    return df
+    # CONT-36 recordings 2 and 3 are identical in all 44 source features (docs/decisions.md)
+    dup = (df.subject == "D_CONT-36") & (df.recording == 3)
+    assert dup.sum() == 1
+    return df[~dup].reset_index(drop=True)
 
 
 def index_c() -> pd.DataFrame:
