@@ -20,6 +20,19 @@
 원본 데이터는 저장소에 올리지 않는다. 아래 스크립트로 받고 체크섬을 확인한다.
 C의 원본 페이지는 IEEE 무료 로그인이 필요해서 Hugging Face 공개 미러를 쓴다 (`scripts/download_data.py` 설명 참고).
 
+## 데이터 출처와 이용 조건
+
+세 데이터 모두 CC BY 4.0이다 (출처 표시 필요). 확인은 각 데이터 페이지에 표시된 내용 기준이며, 별도 데이터 사용 동의서는 읽지 않았다.
+
+| | 출처 | 인용 |
+|---|---|---|
+| A | [UCI #470 Parkinson's Disease Classification](https://archive.ics.uci.edu/dataset/470), DOI 10.24432/C5MS4X | Sakar, C. O., Serbes, G., Gunduz, A., et al. (2019). A comparative analysis of speech signal processing algorithms for Parkinson's disease classification and the use of the tunable Q-factor wavelet transform. *Applied Soft Computing*. DOI 10.1016/j.asoc.2018.10.022 |
+| B | [UCI #174 Parkinsons](https://archive.ics.uci.edu/dataset/174), DOI 10.24432/C59C74 | UCI 페이지 요청: Little, M. A., McSharry, P. E., Hunter, E. J., Spielman, J., Ramig, L. O. (2009). Suitability of dysphonia measurements for telemonitoring of Parkinson's disease. *IEEE Trans. Biomed. Eng.* 56(4). DOI 10.1109/TBME.2008.2005954. 데이터 설명서 요청: Little, M. A., McSharry, P. E., Roberts, S. J., Costello, D. A., Moroz, I. M. (2007). Exploiting nonlinear recurrence and fractal scaling properties for voice disorder detection. *BioMedical Engineering OnLine*. |
+| C | [IEEE DataPort, Italian Parkinson's Voice and Speech](https://ieee-dataport.org/open-access/italian-parkinsons-voice-and-speech) (Dimauro, G., Girardi, F., 2019) | 데이터 페이지가 요청한 논문 3편: Dimauro et al. 2016 (VoxTester), Dimauro et al. 2017 (음성 명료도 평가), Simone et al. 2025. 서지 정보는 데이터 페이지 참고 |
+
+- C 원본 페이지는 IEEE 무료 로그인이 필요해서, 이 저장소의 스크립트는 Hugging Face 공개 미러(`birgermoell/Italian_Parkinsons_Voice_and_Speech`, CC BY 4.0 표기)에서 받는다. 미러 기록과 체크섬은 일치하지만 IEEE 원본과 직접 대조하지는 않았다.
+- 원음성과 원본 표는 저장소에 올리지 않는다. 이 데이터에서 계산한 특징 표를 올릴 때는 위 출처를 함께 표시한다.
+
 ## 실행
 
 ```bash
